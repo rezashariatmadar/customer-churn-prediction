@@ -144,7 +144,7 @@ Raw data → Audit → EDA → Preprocessing → Baselines → PyTorch MLP
 
 ---
 
-### Milestone 1 — EDA `notebook: 01_eda.ipynb` · ~6h
+### Milestone 1 — EDA `notebook: 01_eda.ipynb` · ~6h (Completed)
 
 **Goal:** Extract exhaustive business insights, uncover hidden patterns, and rigorously rank predictive features. Nothing escapes.
 
@@ -184,7 +184,7 @@ End the notebook with a comprehensive breakdown:
 
 ---
 
-### Milestone 2 — Preprocessing `notebook: 02_preprocessing.ipynb` · ~3h
+### Milestone 2 — Preprocessing `notebook: 02_preprocessing.ipynb` · ~3h (Completed)
 
 **Goal:** build a clean, leakage-free preprocessing pipeline.
 

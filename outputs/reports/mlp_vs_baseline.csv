@@ -1,0 +1,5 @@
+metric,MLP,Baseline_LR_Weighted,delta
+f1,0.6362,0.6296,0.0066
+roc_auc,0.8377,0.8426,-0.0049
+precision,0.5544,0.5077,0.0467
+recall,0.7464,0.8286,-0.0822

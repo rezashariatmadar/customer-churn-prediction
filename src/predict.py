@@ -55,8 +55,38 @@ class ChurnPredictor:
             - base_value (float)
             - processed_df (pd.DataFrame)
         """
+        # Feature Engineering (recreating missing engineered features)
+        df = raw_df.copy()
+        
+        # 1. tenure_bucket
+        def get_tenure_bucket(t):
+            if t <= 6: return '0-6mo'
+            elif t <= 12: return '6-12mo'
+            elif t <= 24: return '1-2yr'
+            elif t <= 48: return '2-4yr'
+            else: return '4-6yr'
+        df['tenure_bucket'] = df['tenure'].apply(get_tenure_bucket)
+        
+        # 2. has_internet
+        df['has_internet'] = (df['InternetService'] != 'No').astype(int)
+        
+        # 3. service_count
+        service_cols = ['OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies', 'MultipleLines']
+        # Count how many of these services are 'Yes'
+        df['service_count'] = df[service_cols].apply(lambda x: (x == 'Yes').sum(), axis=1)
+        
+        # 4. contract_risk
+        risk_map = {'Month-to-month': 2, 'One year': 1, 'Two year': 0}
+        df['contract_risk'] = df['Contract'].map(risk_map).fillna(1)
+        
+        # 5. avg_monthly_charge and charge_ratio
+        # Handle zero tenure to avoid division by zero
+        safe_tenure = df['tenure'].replace(0, 1)
+        df['avg_monthly_charge'] = df['TotalCharges'] / safe_tenure
+        df['charge_ratio'] = df['MonthlyCharges'] / df['avg_monthly_charge']
+        
         # Apply preprocessor to get the right features
-        X_proc = self.preprocessor.transform(raw_df)
+        X_proc = self.preprocessor.transform(df)
         if hasattr(X_proc, "toarray"):
              X_proc = X_proc.toarray()
         

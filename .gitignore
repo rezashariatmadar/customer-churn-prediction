@@ -149,3 +149,6 @@ data/raw/
 data/processed/
 mlruns/
 outputs/models/
+mlruns.db
+plan.md
+docs/

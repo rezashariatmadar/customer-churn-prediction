@@ -1,0 +1,67 @@
+# Global settings
+seed: 42
+
+# Data paths (relative to project root)
+data:
+  raw_path: "data/raw/Telco-Customer-Churn.csv"
+  processed_dir: "data/processed"
+  train_path: "data/processed/train.csv"
+  val_path: "data/processed/val.csv"
+  test_path: "data/processed/test.csv"
+  preprocessor_path: "outputs/models/preprocessor.pkl"
+
+# Splitting parameters
+split:
+  train_size: 0.70
+  val_size: 0.15
+  test_size: 0.15
+  stratify_col: "Churn"
+
+# Baseline models configurations
+baselines:
+  results_path: "outputs/reports/baseline_results.csv"
+  logistic_regression:
+    max_iter: 1000
+    class_weight: "balanced"
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    class_weight: "balanced"
+    random_state: 42
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    scale_pos_weight: 3.0  # approximate imbalance ratio (73% non-churn, 27% churn -> ~2.7)
+
+# PyTorch MLP Architecture
+mlp:
+  hidden_dims: [256, 128, 64]
+  dropout: 0.3
+  pos_weight: 2.7  # BCE loss scaling factor for imbalanced target class
+  checkpoint_path: "outputs/models/best_mlp.pt"
+  curves_plot_path: "outputs/figures/training_curves.png"
+  history_csv_path: "outputs/reports/mlp_training_history.csv"
+
+# Training hyperparameters
+training:
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  max_epochs: 100
+  patience: 10  # early stopping patience on validation F1
+
+# Evaluation and explainability
+evaluation:
+  confusion_matrix_path: "outputs/figures/confusion_matrix.png"
+  roc_curve_path: "outputs/figures/roc_curve.png"
+  pr_curve_path: "outputs/figures/precision_recall_curve.png"
+  threshold_plot_path: "outputs/figures/threshold_tradeoff.png"
+  comparison_report_path: "outputs/reports/model_comparison.csv"
+  shap_beeswarm_path: "outputs/figures/shap_beeswarm.png"
+  shap_bar_path: "outputs/figures/shap_bar.png"
+
+# MLflow config
+mlflow:
+  experiment_name: "Customer-Churn-Prediction"
+  tracking_uri: "mlruns"

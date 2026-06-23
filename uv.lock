@@ -539,7 +539,7 @@ dependencies = [
 requires-dist = [
     { name = "ipykernel", specifier = ">=7.3.0" },
     { name = "matplotlib", specifier = ">=3.11.0" },
-    { name = "mlflow", specifier = ">=3.14.0" },
+    { name = "mlflow", specifier = ">=2.0" },
     { name = "nbconvert", specifier = ">=7.17.1" },
     { name = "numpy", specifier = ">=2.3.5" },
     { name = "optuna", specifier = ">=4.9.0" },

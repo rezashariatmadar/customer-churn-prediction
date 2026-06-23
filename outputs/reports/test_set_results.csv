@@ -1,0 +1,4 @@
+Model,f1,roc_auc,precision,recall
+Baseline LR_Weighted,0.6296,0.8426,0.5077,0.8286
+Tuned Ensemble (Val),0.6509,0.8471,0.5556,0.7857
+Tuned Ensemble (Test),0.6188,0.8382,0.5607,0.6904
